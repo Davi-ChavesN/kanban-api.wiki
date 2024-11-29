@@ -335,3 +335,13 @@ mindmap
       [Docker Compose]
       [Kubernets]
 ```
+
+## Exemplo de Métodos HTTP
+
+| Header | Method | Route | Status Code | Body | Descrição |
+| --- | --- | --- | --- | --- | --- |
+| “content-type”: “application/json” | GET | tasks | 200 | null | Busca todas as ‘Tasks’ do sistema. |
+| “content-type”: “application/json”  <br><br/>“authorization”: “Bearer SJSDa$@!$aa12asd” | POST | tasks | 201 | { ‘descricao’: ‘Preciso aprender Java’, ‘prazo’: ‘2024-11-08’, ‘prioridade’: 2 } | Criar uma nova ‘Task’, com descrição, prazo e prioridade, por um usuário autenticado. |
+| “content-type”: “application/json”  <br><br/>“authorization”: “Bearer SJSDa$@!$aa12asd” | PUT | tasks/{id} | 200 | { ‘descricao’: ‘Preciso aprender Cobol’, ‘prazo’: ‘2024-11-08’, ‘prioridade’: 0 } | Altera uma ‘Task’ já criada, com seu Id, reescrevendo a descrição, o prazo e a prioridade, por um usuário autenticado. |
+| “content-type”: “application/json”  <br><br/>“authorization”: “Bearer SJSDa$@!$aa12asd” | PATCH | tasks/{id}/prazo | 200 | { ‘prazo’: ‘2024-12-20’ } | Altera uma ‘Task’ já criada, com seu Id, passando somente o prazo novo, por um usuário autenticado. |
+| “content-type”: “application/json”  <br><br/>“authorization”: “Bearer SJSDa$@!$aa12asd” | DELETE | tasks/{id} | 200 | null | Deleta uma ‘Task’ já criada, com seu Id, por um usuário autenticado. |
